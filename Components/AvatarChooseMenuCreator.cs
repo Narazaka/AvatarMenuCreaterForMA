@@ -17,7 +17,7 @@ namespace net.narazaka.avatarmenucreator.components
         public override IEnumerable<VRCExpressionParameters.Parameter> GetEffectiveParameterNameAndTypes()
         {
 #if HAS_COMPRESSED_INT_PARAMETERS
-            if (AvatarChooseMenu.UseCompressed && AvatarChooseMenu.CanUseCompressed)
+            if (!AvatarChooseMenu.HasNativeBitWidth && AvatarChooseMenu.UseCompressed && AvatarChooseMenu.CanUseCompressed)
             {
                 return Narazaka.VRChat.CompressedIntParameters.CompressedParameterConfig.From(new nadena.dev.modular_avatar.core.ParameterConfig
                 {

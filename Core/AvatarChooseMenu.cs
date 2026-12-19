@@ -55,6 +55,31 @@ namespace net.narazaka.avatarmenucreator
 
         public bool CanUseCompressed => Synced && ChooseCount > 1;
 
+#if HAS_VRCSDK3_10_6_OR_HIGHER && HAS_MA1_19_OR_HIGHER
+        public static readonly bool HasNativeBitWidth = true;
+#else
+        public static readonly bool HasNativeBitWidth = false;
+#endif
+
+        public int CompressedBitWidth
+        {
+            get
+            {
+                var bits = 0;
+                for (var maxValue = ChooseCount - 1; maxValue > 0; maxValue >>= 1) bits++;
+                // MA の bitWidth は 2..8
+                return HasNativeBitWidth ? Mathf.Clamp(bits, 2, 8) : bits;
+            }
+        }
+
+        public int NativeBitWidth => HasNativeBitWidth && UseCompressed && CanUseCompressed ? CompressedBitWidth : 0;
+
+        public override void Reset()
+        {
+            base.Reset();
+            UseCompressed = HasNativeBitWidth;
+        }
+
         public bool IsObjectControlled(string child) => ChooseObjects.TryGetValue(child, out var indexes) && indexes.Count > 0;
 
 #if UNITY_EDITOR
@@ -202,12 +227,14 @@ namespace net.narazaka.avatarmenucreator
                 if (!chooseCount.hasMultipleDifferentValues && chooseDefaultValue.intValue >= chooseCount.intValue) chooseDefaultValue.intValue = chooseCount.intValue - 1;
             }
             ShowDetailMenuMulti(serializedProperty);
-#if HAS_COMPRESSED_INT_PARAMETERS
-            EditorGUILayout.PropertyField(serializedProperty.FindPropertyRelative(nameof(UseCompressed)), new GUIContent(T.パラメーター圧縮, T.選択肢数に必要最低限なパラメーターbit数にしますゝ同期がほんの少し遅延する可能性がありますゝ));
+#if HAS_COMPRESSED_INT_PARAMETERS || (HAS_VRCSDK3_10_6_OR_HIGHER && HAS_MA1_19_OR_HIGHER)
+            EditorGUILayout.PropertyField(serializedProperty.FindPropertyRelative(nameof(UseCompressed)), UseCompressedLabel);
 #endif
             ShowTransitionSecondsMulti(serializedProperty);
             serializedObject.ApplyModifiedProperties();
         }
+
+        static GUIContent UseCompressedLabel => new GUIContent(T.パラメーター圧縮, HasNativeBitWidth ? T.選択肢数に必要最低限なパラメーターbit数にしますゝ : T.選択肢数に必要最低限なパラメーターbit数にしますゝ同期がほんの少し遅延する可能性がありますゝ);
 
         bool ChoiceFoldout = true;
         bool ChooseNameFoldout = false;
@@ -231,12 +258,12 @@ namespace net.narazaka.avatarmenucreator
             ChooseDefaultValue = IntField(T.パラメーター初期値, ChooseDefaultValue);
             EditorStyles.label.fontStyle = labelFontStyle;
             ShowDetailMenu();
-#if HAS_COMPRESSED_INT_PARAMETERS
+#if HAS_COMPRESSED_INT_PARAMETERS || (HAS_VRCSDK3_10_6_OR_HIGHER && HAS_MA1_19_OR_HIGHER)
             EditorGUI.BeginDisabledGroup(!CanUseCompressed);
             EditorGUILayout.BeginHorizontal();
-            UseCompressed = Toggle(new GUIContent(T.パラメーター圧縮, T.選択肢数に必要最低限なパラメーターbit数にしますゝ同期がほんの少し遅延する可能性がありますゝ), UseCompressed);
+            UseCompressed = Toggle(UseCompressedLabel, UseCompressed);
             EditorGUI.BeginDisabledGroup(!UseCompressed);
-            EditorGUILayout.LabelField(CanUseCompressed ? $"=> {Narazaka.VRChat.CompressedIntParameters.CompressedParameterConfig.Bits(ChooseCount - 1)} bit" : "");
+            EditorGUILayout.LabelField(CanUseCompressed ? $"=> {CompressedBitWidth} bit" : "");
             EditorGUI.EndDisabledGroup();
             EditorGUILayout.EndHorizontal();
             EditorGUI.EndDisabledGroup();

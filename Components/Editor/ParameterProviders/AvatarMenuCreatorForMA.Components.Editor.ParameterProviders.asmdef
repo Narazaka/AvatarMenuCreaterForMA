@@ -36,6 +36,11 @@
             "name": "nadena.dev.ndmf",
             "expression": "[1.5.0,2)",
             "define": "HAS_NDMF_ParameterProvider_DefaultValue"
+        },
+        {
+            "name": "nadena.dev.ndmf",
+            "expression": "1.15.0-beta.3",
+            "define": "HAS_NDMF_ParameterProvider_NumericBitWidth"
         }
     ],
     "noEngineReferences": false

@@ -24,11 +24,13 @@ Avatar Choose Menu Creatorコンポーネント特有の設定です。
 
 ## パラメーター圧縮
 
-（Avatar Menu Creator>=1.31.0 かつ Compressed Int Parameters>=1.0.0 がインストール済みの場合に利用可能）
+（VRCSDK>=3.10.6 かつ Modular Avatar>=1.19.0 の場合、または Compressed Int Parameters>=1.0.0 がインストール済みの場合に利用可能）
 
 パラメーターの必要bit数を必要最小限に削減します。
 
-※注意: この設定は「アセット生成（オプショナル）」で生成したアセットには適用されません。
+VRCSDK>=3.10.6 かつ Modular Avatar>=1.19.0 の場合はVRChat標準のbit数指定を使います（最小2bit）。この場合は新規作成時にデフォルトで有効になります。それ以外の場合は Compressed Int Parameters を使います。
+
+※注意: Compressed Int Parameters を使う場合、この設定は「アセット生成（オプショナル）」で生成したアセットには適用されません。
 
 ## 選択肢
 

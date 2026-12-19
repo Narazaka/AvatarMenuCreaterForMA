@@ -346,8 +346,11 @@ namespace net.narazaka.avatarmenucreator.editor
                     localOnly = !AvatarMenu.Synced,
 #endif
                     internalParameter = AvatarMenu.InternalParameter,
+#if HAS_MA1_19_OR_HIGHER
+                    bitWidth = AvatarMenu.NativeBitWidth,
+#endif
                 },
-            }, AvatarMenu.UseCompressed ? AvatarMenu.ChooseCount - 1 : 0);
+            }, AvatarMenu.UseCompressed && !AvatarChooseMenu.HasNativeBitWidth ? AvatarMenu.ChooseCount - 1 : 0);
         }
 
         void SetTransformCurve(List<AnimationClip> choices, string path, string property, IntVector3Dictionary value)

@@ -29,6 +29,9 @@ namespace net.narazaka.avatarmenucreator.editor
 #if HAS_NDMF_ParameterProvider_DefaultValue
                     DefaultValue = p.defaultValue,
 #endif
+#if HAS_NDMF_ParameterProvider_NumericBitWidth
+                    NumericBitWidth = Menu.AvatarMenu is AvatarChooseMenu choose && choose.NativeBitWidth != 0 ? choose.NativeBitWidth : (int?)null,
+#endif
                 }
                 );
         }
