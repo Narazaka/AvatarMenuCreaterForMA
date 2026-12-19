@@ -54,6 +54,11 @@ https://github.com/Narazaka/AvatarMenuCreaterForMA/releases/latest から `net.n
 
 ## 更新履歴
 
+- 1.40.0-beta.0
+  - 機能改善
+    - 選択式メニューのパラメーター圧縮がVRChat標準のbit数指定に対応（VRCSDK>=3.10.6 かつ Modular Avatar>=1.19.0）
+      - この環境では Compressed Int Parameters 無しでパラメーター圧縮が使えます（最小2bit）。
+      - この環境では新規作成時にパラメーター圧縮がデフォルトで有効になります。
 - 1.39.0
   - 機能改善
     - MA的なリネーム追従をするように（参照が残っていればリネーム追従）
